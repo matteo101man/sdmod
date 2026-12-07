@@ -7,7 +7,63 @@ The toolkit includes:
 - A Windows installer and desktop mod manager (`release/dist/SdmodSetup.exe`, `manager/`)
 - A Rust resource packer and validator (`sdpack/`, `crates/sd-data/`)
 - Nine ready-to-use example mods (`mods/`)
-- File format specifications (`specs/`)
+- File format specifications (`specs/`) and agent build instructions (`AGENTS.md`)
+
+## Example Mods Preview
+
+<table>
+  <tr>
+    <td align="center" width="33%">
+      <a href="mods/tank"><img src="mods/tank/thumbnail.jpg" alt="Panzer III Tank mod thumbnail" width="100%" /></a><br />
+      <strong><a href="mods/tank">Panzer III Tank</a></strong><br />
+      <sub>Armed vehicle, turret, 5 cm cannon, hull MG34</sub>
+    </td>
+    <td align="center" width="33%">
+      <a href="mods/citroen"><img src="mods/citroen/thumbnail.jpg" alt="Citroen 15-Six mod thumbnail" width="100%" /></a><br />
+      <strong><a href="mods/citroen">Citroen 15-Six</a></strong><br />
+      <sub>Civilian LHD sedan, custom wheels, engine audio</sub>
+    </td>
+    <td align="center" width="33%">
+      <a href="mods/mp40"><img src="mods/mp40/thumbnail.jpg" alt="MP40 mod thumbnail" width="100%" /></a><br />
+      <strong><a href="mods/mp40">MP40 Submachine Gun</a></strong><br />
+      <sub>Custom firearm, reload, moving bolt, gunshot audio</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="33%">
+      <a href="mods/soldier"><img src="mods/soldier/thumbnail.jpg" alt="Wehrmacht Soldier mod thumbnail" width="100%" /></a><br />
+      <strong><a href="mods/soldier">Wehrmacht Soldier</a></strong><br />
+      <sub>Custom NPC, MP40 loadout, German voice lines</sub>
+    </td>
+    <td align="center" width="33%">
+      <a href="mods/gore"><img src="mods/gore/thumbnail.jpg" alt="Dismemberment and Gore mod thumbnail" width="100%" /></a><br />
+      <strong><a href="mods/gore">Dismemberment &amp; Gore</a></strong><br />
+      <sub>Localized damage, 18 gib models, gore sound bank</sub>
+    </td>
+    <td align="center" width="33%">
+      <a href="mods/expanded_movesets"><img src="mods/expanded_movesets/thumbnail.jpg" alt="Expanded Movesets mod thumbnail" width="100%" /></a><br />
+      <strong><a href="mods/expanded_movesets">Expanded Movesets</a></strong><br />
+      <sub>Melee overhaul, clinches, body carry, NPC styles</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="33%">
+      <a href="mods/spatch"><img src="mods/spatch/thumbnail.jpg" alt="SPatch QoL and Engine Fixes mod thumbnail" width="100%" /></a><br />
+      <strong><a href="mods/spatch">SPatch QoL &amp; Engine Fixes</a></strong><br />
+      <sub>Stability fixes, AgX tonemapping, raw mouse input</sub>
+    </td>
+    <td align="center" width="33%">
+      <a href="mods/qol_fixes"><img src="mods/qol_fixes/thumbnail.jpg" alt="DE Bug Fixes mod thumbnail" width="100%" /></a><br />
+      <strong><a href="mods/qol_fixes">DE Bug Fixes</a></strong><br />
+      <sub>NPC bullet hitbox repair and jacket seam fix</sub>
+    </td>
+    <td align="center" width="33%">
+      <a href="mods/cut_content"><img src="mods/cut_content/thumbnail.jpg" alt="Cut Content Restoration mod thumbnail" width="100%" /></a><br />
+      <strong><a href="mods/cut_content">Cut Content Restoration</a></strong><br />
+      <sub>Restored contracts, dates, vehicles, and dialogue</sub>
+    </td>
+  </tr>
+</table>
 
 ## Supported Game Builds
 
@@ -136,7 +192,51 @@ All nine example mods live in `mods\` and are ready to import directly with **Im
 
 ---
 
-## How to Create a New Mod
+## Build a Mod with an AI Coding Agent
+
+This repository includes machine-readable format specs (`specs/`), worked examples (`mods/`), a strict validator (`sdpack.exe`), and root agent instructions ([`AGENTS.md`](AGENTS.md)). AI coding agents can read these files, compile your 3D models and audio banks, author valid PropertySet XML, and verify the finished archive automatically.
+
+### Recommended LLMs for Mod Building
+
+Mod building requires reading long binary-format specifications, generating exact XML manifests, running shell build tools, and diagnosing runtime logs. Use a frontier reasoning/coding model with tool execution:
+
+| Model Family | Recommended Models | Best Fit |
+|---|---|---|
+| Anthropic Claude | **Claude Opus 4.6**, **Claude Sonnet 4.6** | Complex multi-file mods, C++ loader hooks, animation/audio pipelines, and XML authoring |
+| OpenAI | **GPT-5.4** (or **GPT-5.3 Codex**) | Rust `sdpack` extensions, binary format tooling, and automated test scripts |
+| Google Gemini | **Gemini 2.5 Pro** / **Gemini 3 Pro** | Large-context spec analysis, multi-asset batch ports, and rapid iteration |
+
+Smaller or non-reasoning models often miss binary alignment rules, lowercase `SymbolUC` tags, or preload constraints. Always pair the model with a coding agent harness (such as Claude Code, Codex CLI, Antigravity, or Cursor) that can run `sdpack.exe` and inspect `sdmod.log`.
+
+### How to Run an Agent on This Repository
+
+1. Clone this repository and open it in your coding agent workspace.
+2. Confirm that [`AGENTS.md`](AGENTS.md) is in the workspace root so the agent loads the additive modding rules automatically.
+3. Place your source assets (`.glb` models, `.png` textures, `.wav` audio files) in a working folder outside the game directory.
+4. Give the agent the game folder path, your source asset paths, and the mod type you want to build.
+5. Tell the agent to run `sdpack.exe verify` and `SdmodManager.exe --import` before it finishes.
+6. Launch the game and pass `<game>\sdmod\sdmod.log` back to the agent if any issue appears.
+
+### Starter Prompt Template for Agents
+
+```text
+Read AGENTS.md and the matching specification in specs/ first.
+Build a new additive sdmod mod from my assets at <path-to-assets>:
+- Mod ID: <lowercase_id>
+- Mod type: <vehicle | armed vehicle | firearm | npc | audio | gameplay>
+- Closest worked example: <mods/citroen | mods/tank | mods/mp40 | mods/soldier | mods/gore>
+- Game folder: <path-to-Sleeping-Dogs-Definitive-Edition>
+
+Follow these steps:
+1. Compile the assets with sdpack.exe into src\Data\Mods\<ModName>\.
+2. Write the PropertySet XML files (keep all SymbolUC values UPPER CASE) and mod.ini.
+3. Pack the archive with sdpack.exe pack and confirm SDPACK_VERIFY PASSED.
+4. Package the mod ZIP and validate it with SdmodManager.exe --package and --import.
+```
+
+---
+
+## Create and Package a Mod Manually
 
 1. Open `SdmodManager.exe` and click **Create mod**.
 2. Enter a lowercase mod ID (for example, `my_car`) and select a workspace folder outside the game directory.
@@ -175,11 +275,12 @@ See [`GETTING-STARTED.html`](GETTING-STARTED.html) and the format documents in [
 
 | Path | Contents |
 |---|---|
+| `AGENTS.md` | Machine-readable rules, workflows, and verification checklist for AI coding agents |
 | `loader/` | C++17 `dinput8.dll` proxy loader, runtime hooks, MinHook, and `build.cmd` |
 | `manager/` | C# Windows desktop Setup and Mod Manager (`Program.cs`, `Files.cs`) |
 | `sdpack/` | Rust CLI packer, model compilers, audio bank builder, and archive verifier |
 | `crates/sd-data/` | Rust library for *Sleeping Dogs: Definitive Edition* archive and resource formats |
-| `mods/` | Nine ready-to-import example mods |
+| `mods/` | Nine ready-to-import example mods with 720x405 preview thumbnails |
 | `release/` | Installer build script (`build-setup.ps1`), test suite (`test-toolkit.ps1`), and `dist/SdmodSetup.exe` |
 | `docs/` | HTML quick-start guide and minimal starter example (`example_taxi`) |
 | `specs/` | Byte-level engine format documentation |
