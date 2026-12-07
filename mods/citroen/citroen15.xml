@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  sdmod Citroen 15-Six (The Saboteur VH_CV_CR_Citroen15_01): a NEW vehicle archetype. Nothing
+  stock is redefined. It derives from the stock 4-door sedan object-physical-vehicle-625MHC01 and
+  overrides only the components that name files / the rig / the collision prefix. Everything else
+  (ActionTree Vehicle.act, seats + enter/exit animations, audio, chase camera, effects, damage,
+  targeting profile, driver classes, door phantoms) is inherited.
+  Loaded by the sdmod loader through the engine's PropertySetManager::NewLoadXML.
+  SymbolUC values are written UPPER CASE (the XML loader hashes the text as written; stock data
+  stores hash32_upper).
+-->
+<PropertySet name="object-physical-vehicle-SDMOD_Citroen15">
+	<Parent>object-physical-vehicle-625MHC01</Parent>
+
+	<!-- physics: the exe reads component_PhysicsMover (GOG 0x6877A0). modelName is the prefix of the
+	     collision meshes in Citroen15.perm.bin (CITROEN15_Body_P, CITROEN15_BodyBullet_P, door/hood/
+	     trunk bodies), looked up by PhysicsVehicle::SetupCollisionGeometry (GOG 0x475B30).
+	     physicsPropertySetHuman/AI MUST stay stock names: the handling definitions are qReflect
+	     objects in Data\Global\PhysicsProperties.perm.bin, not PropertySets (a new name crashes).
+	     Wheel / axle hardpoints come from the rig bones M_WheelXnn / M_AxleXnn (refitted). -->
+	<Property name="component_PhysicsMover" type="PropSet">
+		<PropertySet name="component_CarPhysicsMover" schema="default-component-CarPhysicsMover">
+			<Property name="physicsPropertySetAI" type="Symbol">Vehicles-AI_625MHCProperties</Property>
+			<Property name="physicsPropertySetHuman" type="Symbol">Vehicles-625MHC01Properties</Property>
+			<Property name="modelName" type="String">CITROEN15</Property>
+			<Property name="TrunkType" type="Symbol">eVEHICLE_TRUNK_TYPE_CAR_STANDARD</Property>
+			<Property name="damageMultiplierWorldCollisions" type="Float32">1</Property>
+			<Property name="damageMultiplierVehicleCollisions" type="Float32">1</Property>
+			<Property name="damageMultiplierBullets" type="Float32">1</Property>
+			<Property name="damageMultiplierTires" type="Float32">1</Property>
+			<!-- sdpack vehicle-model: Citroen body AABB in the car frame (+X forward, Z up) -->
+			<Property name="boundingBoxMin" type="Vector3" x="-2.26" y="-0.83" z="0"/>
+			<Property name="boundingBoxMax" type="Vector3" x="2.32" y="0.83" z="1.55"/>
+			<Property name="tireShotImpulse" type="Float32">0.645</Property>
+			<Property name="tireBlownImpulse" type="Float32">1</Property>
+			<!-- low-LOD (traffic) kinematics: a 1930s car is slower than the 625MHC [choice from the
+			     Saboteur VirSmallCarChassis MaxSpeed 80 and VirI4Engine optRPM 2500 / maxRPM 4100] -->
+			<Property name="lowLodThrottleAcceleration" type="Float32">8</Property>
+			<Property name="lowLodBrakesAcceleration" type="Float32">-45</Property>
+			<Property name="lowLodCoastAcceleration" type="Float32">-1</Property>
+			<Property name="lowLodMaxSpeed" type="Float32">40</Property>
+			<Property name="lowLodMaxLateralAcceleration" type="Float32">1</Property>
+			<Property name="lowLodMinTurningRadius" type="Float32">2.4</Property>
+			<Property name="autoDeterioratingDamageThreshold" type="Float32">0.75</Property>
+			<Property name="autoDeterioratingDamageRate" type="Float32">0.01</Property>
+			<Property name="vehicleDistanceToHighLod" type="Float32">15</Property>
+			<Property name="vehicleDistanceToMedLod" type="Float32">70</Property>
+			<Property name="vehicleCollisionMinImpulseRequiredToTakeDamage" type="Float32">5</Property>
+			<Property name="vehicleCollisionExtraDamageMultiplier" type="Float32">2</Property>
+			<Property name="vehicleCollisionDamageDealtAtMinImpulse" type="Float32">0.01</Property>
+			<Property name="vehicleCollisionDamageDealtAtMaxImpulse" type="Float32">0.05</Property>
+			<Property name="vehicleCollisionMinImpulseRequiredToDealDamage" type="Float32">5</Property>
+			<Property name="vehicleCollisionMaxImpulseForDealingDamage" type="Float32">10</Property>
+			<Property name="vehicleCollisionDamageDealtAtMinRamImpulse" type="Float32">0.25</Property>
+			<Property name="vehicleCollisionDamageDealtAtMaxRamImpulse" type="Float32">0.3</Property>
+			<Property name="vehicleCollisionMinRamImpulseRequiredToDealDamage" type="Float32">6</Property>
+			<Property name="vehicleCollisionMaxRamImpulseForDealingDamage" type="Float32">12</Property>
+			<Property name="vehicleCollisionForceDamageDealer" type="Boolean">false</Property>
+			<Property name="lockedAtLowLOD" type="Boolean">false</Property>
+		</PropertySet>
+	</Property>
+
+	<!-- rig CITROEN15 = the 625MHC01 rig (same 125 bones, hierarchy and rotations, so Vehicle.act's
+	     door / steering / seat animations bind) with translations refitted to the Citroen;
+	     shipped inside Citroen15.perm.bin -->
+	<!-- The stock archetype carries BOTH component_CharacterAnimation (an empty set that inherits
+	     through the parent chain, i.e. RigName 625MHC01) and component_BaseAnimation. Overriding
+	     only BaseAnimation left the car on the donor's rig name, whose file this car never loads:
+	     no skeleton -> wheel hardpoints all at the origin (PhysicsCar 0x6752E0 reads them from the
+	     rig pose and skips when the rig is missing), no door / steering animation. Both are set. -->
+	<Property name="component_CharacterAnimation" type="PropSet">
+		<PropertySet name="component_CharacterAnimation" schema="default-component-CharacterAnimation">
+			<Property name="DestroyAttachedCharacters" type="Boolean">true</Property>
+			<Property name="RigName" type="String">CITROEN15</Property>
+			<Property name="WeightSetFileName" type="String">Data\Global\Act\VehicleWeightSets.wst</Property>
+			<Property name="PoseDriverSet" type="SymbolUC">CAR</Property>
+			<Property name="RigNameHD" type="String"/>
+			<Property name="WeightSetFileNameHD" type="String"/>
+			<Property name="PoseDriverSetHD" type="SymbolUC"/>
+			<Property name="RequiredAnimBanks" type="List"/>
+			<Property name="pad_BaseAnimation" type="UInt32">0</Property>
+		</PropertySet>
+	</Property>
+	<Property name="component_BaseAnimation" type="PropSet">
+		<PropertySet name="component_CharacterAnimation" schema="default-component-CharacterAnimation">
+			<Property name="DestroyAttachedCharacters" type="Boolean">true</Property>
+			<Property name="RigName" type="String">CITROEN15</Property>
+			<Property name="WeightSetFileName" type="String">Data\Global\Act\VehicleWeightSets.wst</Property>
+			<Property name="PoseDriverSet" type="SymbolUC">CAR</Property>
+			<Property name="RigNameHD" type="String"/>
+			<Property name="WeightSetFileNameHD" type="String"/>
+			<Property name="PoseDriverSetHD" type="SymbolUC"/>
+			<Property name="RequiredAnimBanks" type="List"/>
+			<Property name="pad_BaseAnimation" type="UInt32">0</Property>
+		</PropertySet>
+	</Property>
+
+	<!-- files: body (+ rig + collision), wheel, texture set (sdpack vehicle-model). The TrueCrowd
+	     database must hold entries for these paths (mod.ini [truecrowd]). Slot 2 of TextureSetList
+	     names the wheel's own texture set at the wheel's ResourceList index (stock pattern:
+	     MOViTCargo01, DampfrossCop01). -->
+	<!-- LHD door roles (sdpack vehicle-model, lhd mode): M_DoorR01 = LEFT front door (driver), M_DoorL01 = right front
+	     door (front passenger), both rear-hinged (Traction Avant); rear doors keep their sides.
+	     door_phantom_info is the free-space volume the game tests before opening a door (a blocked
+	     driver door makes the driver use the passenger door, DriverViaPassenger). The stock set
+	     (inherited from 625MHC01) has M_DoorR01 extending to the right; here each phantom follows
+	     the side its door now sits on (extend_left) and the swing direction of a rear-hinged door
+	     (extend_forward) [I flag meaning]. extentX scaled from the donor's 1.65 m for 1.1 m doors to
+	     the Citroen's 0.80 / 0.83 m doors. -->
+	<Property name="component_VehicleProperties" type="PropSet">
+		<PropertySet name="component_VehicleProperties" schema="default-component-VehicleProperties">
+			<Property name="simObjectVehicleType" type="Symbol">eSIM_OBJ_VEHICLE_TYPE_CAR</Property>
+			<Property name="simObjectBoatType" type="Symbol"/>
+			<Property name="aim_limit" type="List"/>
+			<Property name="default_left_aim_limit" type="Float32">45</Property>
+			<Property name="default_right_aim_limit" type="Float32">-45</Property>
+			<Property name="door_phantom_info" type="List">
+				<ListProperty type="PropSet">
+					<PropertySet schema="default-schema-doorphantominfo">
+						<Property name="door_name" type="SymbolUC">M_DOORR01</Property>
+						<Property name="extentX" type="Float32">1.2</Property>
+						<Property name="extentY" type="Float32">0.78</Property>
+						<Property name="door_height" type="Float32">0.55</Property>
+						<Property name="height_offset" type="Float32">0.3</Property>
+						<Property name="extend_left" type="Boolean">true</Property>
+						<Property name="extend_forward" type="Boolean">true</Property>
+					</PropertySet>
+				</ListProperty>
+				<ListProperty type="PropSet">
+					<PropertySet schema="default-schema-doorphantominfo">
+						<Property name="door_name" type="SymbolUC">M_DOORR02</Property>
+						<Property name="extentX" type="Float32">1.25</Property>
+						<Property name="extentY" type="Float32">0.78</Property>
+						<Property name="door_height" type="Float32">0.55</Property>
+						<Property name="height_offset" type="Float32">0.3</Property>
+						<Property name="extend_left" type="Boolean">false</Property>
+						<Property name="extend_forward" type="Boolean">false</Property>
+					</PropertySet>
+				</ListProperty>
+				<ListProperty type="PropSet">
+					<PropertySet schema="default-schema-doorphantominfo">
+						<Property name="door_name" type="SymbolUC">M_DOORL01</Property>
+						<Property name="extentX" type="Float32">1.2</Property>
+						<Property name="extentY" type="Float32">0.78</Property>
+						<Property name="door_height" type="Float32">0.55</Property>
+						<Property name="height_offset" type="Float32">0.3</Property>
+						<Property name="extend_left" type="Boolean">false</Property>
+						<Property name="extend_forward" type="Boolean">true</Property>
+					</PropertySet>
+				</ListProperty>
+				<ListProperty type="PropSet">
+					<PropertySet schema="default-schema-doorphantominfo">
+						<Property name="door_name" type="SymbolUC">M_DOORL02</Property>
+						<Property name="extentX" type="Float32">1.25</Property>
+						<Property name="extentY" type="Float32">0.78</Property>
+						<Property name="door_height" type="Float32">0.55</Property>
+						<Property name="height_offset" type="Float32">0.3</Property>
+						<Property name="extend_left" type="Boolean">true</Property>
+						<Property name="extend_forward" type="Boolean">false</Property>
+					</PropertySet>
+				</ListProperty>
+			</Property>
+		</PropertySet>
+	</Property>
+
+	<Property name="component_StreamedResource" type="PropSet">
+		<PropertySet name="component_StreamedResource" schema="default-component-StreamedResource">
+			<Property name="ResourceTags" type="List"/>
+			<Property name="ResourceList" type="List">
+				<ListProperty type="Symbol">Data\Mods\Citroen\Citroen15</ListProperty>
+				<ListProperty type="Symbol">Data\Mods\Citroen\Citroen15Wheel</ListProperty>
+			</Property>
+			<Property name="ComponentList" type="List"/>
+			<Property name="TextureSetList" type="List">
+				<ListProperty type="Symbol">Data\Mods\Citroen\Citroen15_ts001</ListProperty>
+				<ListProperty type="Symbol">Data\Mods\Citroen\Citroen15Wheel_ts_001</ListProperty>
+			</Property>
+			<Property name="EntityType" type="SymbolUC">FOURWHEELVEHICLE</Property>
+			<Property name="TrueCrowdSelectionType" type="UInt32">2</Property>
+			<Property name="BMIMin" type="Float32">0</Property>
+			<Property name="BMIMax" type="Float32">0</Property>
+			<Property name="PartList" type="List"/>
+		</PropertySet>
+	</Property>
+
+	<!-- paints: stock StateBlock.<Name>_VehicleLook blocks nearest to the Saboteur primary palette
+	     (black 22, grey 162, white, blue-grey 84/116/129, dark green 46/70/43, dark blue 34/45/85,
+	     tan 126/107/69, burgundy 94/43/45; cream folds into white). Secondary paint (black
+	     fenders etc.) is the look's second tint. -->
+	<Property name="VehicleLook" type="List">
+		<ListProperty type="String">BlackPaint</ListProperty>
+		<ListProperty type="String">GreyOldPaint</ListProperty>
+		<ListProperty type="String">WhitePaint</ListProperty>
+		<ListProperty type="String">BlueOldPaint</ListProperty>
+		<ListProperty type="String">DarkGreenPaint</ListProperty>
+		<ListProperty type="String">DarkBluePaint</ListProperty>
+		<ListProperty type="String">KhakiPaint</ListProperty>
+		<ListProperty type="String">BurgandyPaint</ListProperty>
+	</Property>
+
+	<!-- [audio] The Saboteur Citroen 15 sounds: own audio sets (citroen15_audio.xml) whose WwiseIDs
+	     are events of sdmod_citroen15.bnk (loaded by the loader, audio.cc). -->
+	<Property name="component_VehicleAudio" type="PropSet">
+		<PropertySet name="component_VehicleAudio" schema="default-component-VehicleAudio">
+			<Property name="AudioPropertySet" type="Symbol">Vehicles-Audio-SDMOD_Citroen15AudioProperties</Property>
+		</PropertySet>
+	</Property>
+
+	<Property name="Description" type="String">4Dr- Citroen 15-Six (sdmod)</Property>
+</PropertySet>

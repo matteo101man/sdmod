@@ -1,0 +1,18 @@
+﻿[package]
+name = "sd-data"
+description = "Sleeping Dogs: Definitive Edition data formats (no engine dependency)"
+edition = "2024"
+version = "0.1.0"
+publish = false
+
+[dependencies]
+miniz_oxide = "0.8.9"
+# [audio] Vorbis packet decoder (already in Cargo.lock via bevy_audio/rodio); packet API only
+lewton = { version = "0.10.2", default-features = false }
+png = "0.18.1"
+texture2ddecoder = "0.1.2"
+
+[[bin]]
+name = "sddump"
+path = "src/bin/sddump.rs"
+

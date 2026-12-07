@@ -1,0 +1,16 @@
+; Driver door object clips retargeted to the Citroen rig.
+Car_Action_Hijack_Jump_Driver_Object
+Car_Drive_BreakIn_Cas_Object
+Car_Drive_BreakIn_Object
+Car_Drive_Casual_In_Object
+Car_Drive_Casual_Out_Object
+Car_Drive_Exit_Hijack_Object
+Car_Drive_Hijack_In_Object
+Car_Drive_In_Object
+Car_Drive_Into_Hijack_Object
+Car_Drive_Out_Object
+Car_Drive_Quike_Out_Object
+Car_THG_Carjack_Object
+Car_THG_Drive_Out_Object
+Car_Drive_Out_On_Back_Object
+Car_Drive_Out_Top_Object

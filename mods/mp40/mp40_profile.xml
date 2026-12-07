@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- sdmod MP40 item profile (name/description/cost shown for the item). NEW set; the loader points
+     the MP40's claimed DLC inventory slot at it while ItemProfiles is built. It inherits the stock
+     SMG profile for the two flags whose property names are not recovered (~46348560~, ~b0369b06~). -->
+<PropertySet name="propprofiles-sdmod-mp40">
+	<Parent>propprofiles-eINVENTORY_ITEM_SMG_45CAL</Parent>
+	<Property name="ItemName" type="String">MP40</Property>
+	<Property name="ItemDescription" type="String">A German submachine gun with a 32-round magazine</Property>
+	<Property name="ItemCost" type="Int32">10</Property>
+</PropertySet>

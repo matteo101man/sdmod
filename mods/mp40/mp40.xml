@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  sdmod MP40: a NEW PropertySet (nothing stock is redefined). Loaded by the sdmod loader through
+  the engine's own XML loader (PropertySetManager::NewLoadXML). Element/attribute names are the
+  ones that loader parses (GOG 0x1F5A00 / 0x1EFE10): PropertySet name/schema, Parent, Property
+  name/type, ListProperty type. Structure mirrors the stock gold SMG variant, which derives a
+  re-skinned weapon the same way (new ResourceList / TextureSetList on component_StreamedResource).
+  Everything not listed is inherited from smg-45cal (and through it smg-45cal_taclight).
+-->
+<PropertySet name="object-physical-weapon-firearm-smg-mp40">
+	<Parent>object-physical-weapon-firearm-smg-45cal</Parent>
+
+	<!-- model + textures: new files in mp40.big (sdpack weapon-model) -->
+	<Property name="component_StreamedResource" type="PropSet">
+		<PropertySet name="component_StreamedResource" schema="default-component-StreamedResource">
+			<Property name="ResourceTags" type="List"/>
+			<Property name="ResourceList" type="List">
+				<ListProperty type="Symbol">Data\Mods\MP40\MP40</ListProperty>
+			</Property>
+			<Property name="ComponentList" type="List"/>
+			<Property name="TextureSetList" type="List">
+				<ListProperty type="Symbol">Data\Mods\MP40\MP40_ts001</ListProperty>
+			</Property>
+			<Property name="EntityType" type="SymbolUC">PROP</Property>
+			<Property name="TrueCrowdSelectionType" type="UInt32">2</Property>
+			<Property name="BMIMin" type="Float32">0</Property>
+			<Property name="BMIMax" type="Float32">0</Property>
+			<Property name="PartList" type="List"/>
+		</PropertySet>
+	</Property>
+
+	<!-- rig MP40001 = copy of SMG45001 (same bones/bind pose, so the SMG animations apply),
+	     shipped inside MP40.perm.bin with ModelMap entries pointing at the MP40 parts -->
+	<Property name="component_BaseAnimation" type="PropSet">
+		<PropertySet name="component_CharacterAnimation" schema="default-component-CharacterAnimation">
+			<Property name="DestroyAttachedCharacters" type="Boolean">true</Property>
+			<Property name="RigName" type="String">MP40001</Property>
+			<Property name="WeightSetFileName" type="String">Data\Global\Act\Submachinegun.wst</Property>
+			<Property name="PoseDriverSet" type="SymbolUC"/>
+			<Property name="RigNameHD" type="String"/>
+			<Property name="WeightSetFileNameHD" type="String"/>
+			<Property name="PoseDriverSetHD" type="SymbolUC"/>
+			<Property name="RequiredAnimBanks" type="List"/>
+			<Property name="pad_BaseAnimation" type="UInt32">0</Property>
+		</PropertySet>
+	</Property>
+
+	<!-- own inventory item + ammo item: the ITEM tokens below are replaced by the loader with the DLC
+	     inventory slot it assigned (mod.ini [items]; stable in sdmod\slots.ini) -->
+	<Property name="component_InventoryItem" type="PropSet">
+		<PropertySet name="component_InventoryItem" schema="default-component-InventoryItem">
+			<Property name="InventoryItemQuantityMin" type="UInt32">1</Property>
+			<Property name="InventoryItemQuantityMax" type="UInt32">1</Property>
+			<Property name="simObjectInventoryItem" type="Symbol">@ITEM:mp40@</Property>
+		</PropertySet>
+	</Property>
+	<Property name="AmmoInventoryItem" type="String">@ITEM:mp40_ammo@</Property>
+
+	<!-- own magazine prop (mp40_clip.xml) -->
+	<Property name="MagazineType" type="Symbol">object-physical-prop-StreamedObject-MP40Clip001</Property>
+
+	<!-- The Saboteur WP_MG_MP40: magazine 32 (09C7D282), Rate Of Fire 7/s (7A909FD2) -->
+	<Property name="AmmoClipCapacity" type="Int32">32</Property>
+	<Property name="AmmoTotalCapacity" type="Int32">128</Property>
+	<Property name="StartingMinAmmoCount" type="UInt32">64</Property>
+	<Property name="StartingMaxAmmoCount" type="UInt32">96</Property>
+	<Property name="RateOfFire" type="Float32">0.143</Property>
+	<!-- SD-scale tuning [choice]: slower and harder hitting than the .45 SMG (26 @ 0.11 s) -->
+	<Property name="Damage" type="UInt32">32</Property>
+	<!-- [audio] own weapon_type switch value (WwiseID = FNV-1 of the lower-cased text). The loader
+	     (audio.cc, mod.ini [audio]) passes SMG_45CAL to Wwise for it and posts the MP40 bank's
+	     events (sdmod_mp40.bnk, The Saboteur wp_mg_MP40) instead of the stock gunshot events on the
+	     gun's audio object. SoundbankList stays inherited (stock .45 SMG banks = fallback). -->
+	<Property name="AudioWeaponType" type="WwiseID">SDMOD_MP40_WEAPON</Property>
+	<Property name="Description" type="String">$HUD_WEAPON_SDMOD_MP40</Property>
+</PropertySet>

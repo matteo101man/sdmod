@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- sdmod MP40 magazine prop (held in the left hand / dropped during reload). NEW set derived from
+     the same stock base the SMG45 clip uses; model, texture set and rig are the MP40's own files. -->
+<PropertySet name="object-physical-prop-StreamedObject-MP40Clip001">
+	<Parent>object-physical-prop-StreamedAttachableProp</Parent>
+	<Property name="AttachBone" type="String">Bip01 L Hand</Property>
+	<Property name="PropBone" type="String">Grip L Hand</Property>
+	<Property name="component_BaseAnimation" type="PropSet">
+		<PropertySet name="component_CharacterAnimation" schema="default-component-CharacterAnimation">
+			<Property name="DestroyAttachedCharacters" type="Boolean">true</Property>
+			<Property name="RigName" type="String">MP40Clip001</Property>
+			<Property name="WeightSetFileName" type="String"/>
+			<Property name="PoseDriverSet" type="SymbolUC"/>
+			<Property name="RigNameHD" type="String"/>
+			<Property name="WeightSetFileNameHD" type="String"/>
+			<Property name="PoseDriverSetHD" type="SymbolUC"/>
+			<Property name="RequiredAnimBanks" type="List"/>
+			<Property name="pad_BaseAnimation" type="UInt32">0</Property>
+		</PropertySet>
+	</Property>
+	<Property name="component_StreamedResource" type="PropSet">
+		<PropertySet name="component_StreamedResource" schema="default-component-StreamedResource">
+			<Property name="ResourceTags" type="List"/>
+			<Property name="ResourceList" type="List">
+				<ListProperty type="Symbol">Data\Mods\MP40\MP40Clip</ListProperty>
+			</Property>
+			<Property name="ComponentList" type="List"/>
+			<Property name="TextureSetList" type="List">
+				<ListProperty type="Symbol">Data\Mods\MP40\MP40Clip_ts001</ListProperty>
+			</Property>
+			<Property name="EntityType" type="SymbolUC">PROP</Property>
+			<Property name="TrueCrowdSelectionType" type="UInt32">2</Property>
+			<Property name="BMIMin" type="Float32">0</Property>
+			<Property name="BMIMax" type="Float32">0</Property>
+			<Property name="PartList" type="List"/>
+		</PropertySet>
+	</Property>
+</PropertySet>

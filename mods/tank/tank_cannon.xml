@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  sdmod: the Panzer III's 5 cm KwK main gun, as the weapon SD's TwinAuto mounted-hard-point bank
+  creates for the tank's driver (the loader, vehweapon.cc, substitutes it for the stock
+  rifle-assault_vehiclemounted; mod.ini [vehweapon.tank] weapons=, first entry = default).
+  Derived from the stock vehicle-mounted weapon (hidden in the driver's hand, item
+  eINVENTORY_ITEM_CAR_TURRET, Rifle.act, reticle RIFLE). Ballistic explosive projectile exactly as
+  the stock grenade launcher / DLC_MGL do it: ExplosionType + ProjectileGravity + BulletLifeSpan +
+  BulletEffectID GrenadeShell_01 + Grenade_TracerBeam (all SD FX: muzzle flash comes from the hidden
+  weapon's Muzzle, impact = object-physical-explosion-SDMOD_TankShell).
+  Saboteur VH_OP_Panzer_barrel: ordnance VH_OP_Panzer_Shell, crosshair reticle_tank, camera
+  Camera_SightedIn, muzzle flash 0.2 s, light LIGHT_Weapon_Panzer. Real KwK 38: ~685 m/s, a few
+  rounds per minute; game values: 2.5 s reload cadence, 220 m/s visible shell, low drop.
+-->
+<PropertySet name="object-physical-weapon-firearm-rifle-SDMOD_TankCannon">
+	<Parent>object-physical-weapon-firearm-rifle-assault_vehiclemounted</Parent>
+	<Property name="Damage" type="UInt32">400</Property>
+	<Property name="PropDamage" type="UInt32">500</Property>
+	<Property name="RateOfFire" type="Float32">2.5</Property>
+	<Property name="IsAutomatic" type="Boolean">false</Property>
+	<Property name="AudioWeaponIsLooping" type="Boolean">false</Property>
+	<Property name="BulletPerShot" type="UInt32">1</Property>
+	<Property name="ExplosionType" type="String">object-physical-explosion-SDMOD_TankShell</Property>
+	<!-- round 4: no explosion at 220 m/s. SD's explosive weapons (rifle-grenade FireMode2,
+	     rifle-DLC_MGL) fly a physical shell at 75 m/s with gravity 9.8, ArmingDistance 10 and the
+	     base firearm BulletType Bullet (the mounted gun's Bullet_Rifle is the hitscan rifle round).
+	     Same recipe here, faster and flatter: 110 m/s, gravity 5, arming after 2 m -->
+	<Property name="BulletType" type="SymbolUC">BULLET</Property>
+	<Property name="ProjectileSpeed" type="Float32">110</Property>
+	<Property name="ProjectileSpeedAI" type="Float32">90</Property>
+	<Property name="ProjectileGravity" type="Float32">5</Property>
+	<Property name="BulletLifeSpan" type="Float32">4</Property>
+	<Property name="ArmingDistance" type="Float32">2</Property>
+	<Property name="BulletEffectID" type="String">GrenadeShell_01</Property>
+	<Property name="Tracer" type="SymbolUC">GRENADE_TRACERBEAM</Property>
+	<Property name="TracerAI" type="SymbolUC">GRENADE_TRACERBEAM</Property>
+	<Property name="ProjectilePhysicsImpulse" type="Float32">400</Property>
+	<Property name="ProjectileReaction" type="String">ePROJECTILE_REACTION_SNIPER</Property>
+	<Property name="AngularInaccuracyMin" type="Float32">0</Property>
+	<Property name="AngularInaccuracyMax" type="Float32">0.3</Property>
+	<Property name="AccuracyPenaltyPerShot" type="Float32">0</Property>
+	<Property name="RangedDistance" type="Float32">150</Property>
+	<!-- [audio] own weapon_type switch value: the loader (audio.cc, mod.ini [audio] switch.*) passes
+	     ASSAULT_RIFLE (the stock vehicle-mounted weapon's) to Wwise and posts the mod bank's
+	     The Saboteur events instead of the stock gunshots on this gun's audio object -->
+	<Property name="AudioWeaponType" type="WwiseID">SDMOD_TANK_CANNON</Property>
+	<Property name="Description" type="String">5 cm KwK (tank gun)</Property>
+	<!-- muzzle out of the vehicle (round 2: shots from the hidden gun in the hand hit the own
+	     vehicle's collision): rig TANKGUN001 = stock AssaultRifle001 with Muzzle moved along the barrel
+	     (sdpack vehweapon-gunrig), preloaded (mod.ini preload=); same model / ModelMap -->
+	<Property name="component_BaseAnimation" type="PropSet">
+		<PropertySet name="component_CharacterAnimation" schema="default-component-CharacterAnimation">
+			<Property name="DestroyAttachedCharacters" type="Boolean">true</Property>
+			<Property name="RigName" type="String">TANKGUN001</Property>
+			<Property name="WeightSetFileName" type="String">Data\Global\Act\Rifle.wst</Property>
+			<Property name="PoseDriverSet" type="SymbolUC"/>
+			<Property name="RigNameHD" type="String"/>
+			<Property name="WeightSetFileNameHD" type="String"/>
+			<Property name="PoseDriverSetHD" type="SymbolUC"/>
+			<Property name="RequiredAnimBanks" type="List"/>
+			<Property name="pad_BaseAnimation" type="UInt32">0</Property>
+		</PropertySet>
+	</Property>
+	<Property name="component_CharacterAnimation" type="PropSet">
+		<PropertySet name="component_CharacterAnimation" schema="default-component-CharacterAnimation">
+			<Property name="DestroyAttachedCharacters" type="Boolean">true</Property>
+			<Property name="RigName" type="String">TANKGUN001</Property>
+			<Property name="WeightSetFileName" type="String">Data\Global\Act\Rifle.wst</Property>
+			<Property name="PoseDriverSet" type="SymbolUC"/>
+			<Property name="RigNameHD" type="String"/>
+			<Property name="WeightSetFileNameHD" type="String"/>
+			<Property name="PoseDriverSetHD" type="SymbolUC"/>
+			<Property name="RequiredAnimBanks" type="List"/>
+			<Property name="pad_BaseAnimation" type="UInt32">0</Property>
+		</PropertySet>
+	</Property>
+	<!-- infinite in practice: one 9999-round clip = the whole reserve, never reloads in a session -->
+	<Property name="AmmoClipCapacity" type="Int32">9999</Property>
+	<Property name="AmmoTotalCapacity" type="Int32">9999</Property>
+	<Property name="StartingMinAmmoCount" type="UInt32">9999</Property>
+	<Property name="StartingMaxAmmoCount" type="UInt32">9999</Property>
+</PropertySet>

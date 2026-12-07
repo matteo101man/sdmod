@@ -1,0 +1,17 @@
+; Passenger door object clips retargeted to the Citroen rig.
+Car_Drive_Hijack_Pass_In_Object
+Car_Drive_Hijk_Pass_In_B_Object
+Car_Drive_Pass_BreakIn_Cas_Object
+Car_Drive_Pass_BreakIn_Object
+Car_Drive_Passenger_In_Object
+Car_Drive_Passenger_Out_Object
+Car_Female_Pass_In_Object
+Car_Female_Pass_Out_Object
+Car_Pass_Hijack_In_Object
+Car_Pass_In_Cas_Object
+Car_Pass_Out_Cas_Object
+Car_Passenger_In_Object
+Car_Passenger_Out_Object
+Car_THG_Pass_Out_Object
+Car_Drive_Out_Top_Pass_Object
+Car_Pass1_Reac_Fall_Out_Object

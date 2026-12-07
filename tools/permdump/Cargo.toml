@@ -1,0 +1,12 @@
+[package]
+name = "permdump"
+description = "Byte-level dump of Sleeping Dogs DE .perm.bin/.temp.bin chunk files (model, buffer, material, texture, rig, bone palette)"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+# standalone: not a member of the port workspace
+[workspace]
+
+[dependencies]
+sd-data = { path = "../../crates/sd-data" }

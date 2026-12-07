@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sleeping Dogs Mod Toolkit</title>
+<style>
+:root{color-scheme:dark;--bg:#111922;--surface:#1b2630;--stroke:#39505d;--ink:#edf4f6;--muted:#b5c7d2;--link:#83e0c9}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Segoe UI",sans-serif}main{max-width:920px;margin:auto;padding:45px 24px 80px}h1{font-size:clamp(2rem,4vw,3rem);line-height:1.12;margin:0 0 17px}h2{font-size:1.55rem;margin:42px 0 12px}h3{margin:25px 0 6px}p,ol,ul{margin:10px 0 15px}a{color:var(--link)}nav{display:flex;flex-wrap:wrap;gap:12px 25px;border-block:1px solid var(--stroke);padding:12px 0;margin-top:24px}pre,.note{background:var(--surface);border:1px solid var(--stroke);border-radius:8px;padding:14px 18px;overflow:auto}code{font:0.9em Consolas,monospace;color:#c9ebf0}.muted{color:var(--muted)}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--stroke);padding:10px 12px;text-align:left;vertical-align:top}
+</style>
+</head>
+<body><main>
+<header>
+<h1>Sleeping Dogs Mod Toolkit</h1>
+<p class="muted">Set up the loader, manage mods from Windows, and package your own add-ons for Sleeping Dogs: Definitive Edition.</p>
+<nav aria-label="Contents"><a href="#install">Install</a><a href="#manage">Manage mods</a><a href="#create">Create a mod</a><a href="#troubleshoot">Troubleshoot</a></nav>
+</header>
+
+<section id="install">
+<h2>Install on a fresh game</h2>
+<ol>
+<li>Install Sleeping Dogs: Definitive Edition from GOG or Steam. Launch it once to check the clean game can start, then exit.</li>
+<li>Run <strong>SdmodSetup.exe</strong>. Select the detected copy or use <strong>Browse</strong> to pick the folder that contains <code>sdhdship.exe</code>.</li>
+<li>Click <strong>Install toolkit</strong>. Setup reports the executable build and places the loader beside the game. It puts the manager, packer, reference material, and thumbnails in <code>sdmod</code>.</li>
+<li>Click <strong>Open manager</strong>, or use the Sleeping Dogs Mod Manager shortcut in Start. You can also run <code>sdmod\SdmodManager.exe</code> from the game folder.</li>
+</ol>
+<p class="note">Windows 10 or 11 is required. The installer targets GOG CL492282 and Steam v1.0. The desktop manager works independently of the in-game Scaleform menu, which is currently implemented for GOG. Individual mods can require GOG-specific hooks. Check the mod's supported builds before enabling it.</p>
+<p>The installer includes the harness and tools. Install separate mod ZIPs for the gameplay or content you want. Setup leaves your game archives and saves in place.</p>
+</section>
+
+<section id="manage">
+<h2>Add, disable, or remove mods</h2>
+<table>
+<thead><tr><th>Action</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><strong>Import ZIP</strong> or <strong>Import folder</strong></td><td>Installs a mod with a <code>mod.ini</code> manifest. A ZIP can place the manifest at its root or in a single top-level folder.</td></tr>
+<tr><td><strong>Disable</strong> or <strong>Enable</strong></td><td>Moves the mod between <code>sdmod\mods</code> and <code>sdmod\mods-disabled</code>. Enabled mods are discovered when the game starts.</td></tr>
+<tr><td><strong>Remove</strong></td><td>Moves the mod to <code>sdmod\mods-removed</code>. Reimport that folder to restore it.</td></tr>
+<tr><td><strong>Launch game</strong></td><td>Starts the selected installation. Steam handles launching its own copy.</td></tr>
+</tbody>
+</table>
+<p>Close the game before importing, disabling, enabling, or removing mods. For a mod with dependencies, import and enable the required mods before enabling it. Check the selected mod's preview, status, and requirements in the manager.</p>
+<p>On GOG, use <strong>Mod Manager</strong> in the pause menu to change supported mods' live settings. Use the desktop manager for file installation and removal.</p>
+<p>Try importing <a href="examples/example_taxi.zip">the Example Taxi ZIP</a>. It adds a vehicle entry backed by the game's own taxi assets. In an open area on GOG, use the F9 spawner, choose Vehicles, and select Example Taxi.</p>
+</section>
+
+<section id="create">
+<h2>Create a mod</h2>
+<ol>
+<li>Choose <strong>Create mod</strong>, enter a stable ID such as <code>my_taxi</code>, and choose a project parent folder outside the game.</li>
+<li>Edit the generated <code>mod.ini</code>. Add a short description and a <code>thumbnail.jpg</code> or <code>thumbnail.png</code> beside it. Use a 16:9 image showing the mod's actual appearance or effect. A 720 × 405 image works well.</li>
+<li>Add any PropertySet XML beside <code>mod.ini</code>. For an archive mod, put the compiled resources in <code>src\Data\Mods\my_taxi\</code>. Use unique game paths and PropertySet names.</li>
+<li>Choose <strong>Build mod ZIP</strong> and select the project folder. The manager builds the archive from <code>src</code> if it contains resources, checks the archive and XML references, and produces an importable ZIP.</li>
+<li>Import the ZIP, launch the game, and check <code>sdmod\sdmod.log</code>. When releasing an update, keep the same ID so installations and inventory slots stay associated with the same mod.</li>
+</ol>
+
+<h3>Make a vehicle entry without a new archive</h3>
+<p>Use this as the starter manifest. It points at a game-owned PropertySet, so the project can leave <code>src</code> empty.</p>
+<pre><code>[mod]
+id=my_taxi
+name=My Taxi
+description=Adds a taxi entry to the vehicle spawner.
+
+[vehicle.my_taxi]
+label=My Taxi
+propertyset=object-physical-vehicle-625MHCTaxi01
+spawn_distance=8</code></pre>
+
+<h3>Package new game resources yourself</h3>
+<p>The tools live under <code>sdmod\tools</code>. Run the following in PowerShell from the project directory and replace the example game folder with yours.</p>
+<pre><code>$game = 'D:\Games\Sleeping Dogs Definitive Edition'
+$sdpack = Join-Path $game 'sdmod\tools\sdpack.exe'
+&amp; $sdpack pack .\src --name 'sdmod\mods\my_taxi\my_taxi' --mod my_taxi --out .\build --game $game
+&amp; $sdpack verify .\build\my_taxi.bix --game $game</code></pre>
+<p>Put <code>my_taxi.bix</code> and <code>my_taxi.big</code> beside the release <code>mod.ini</code> and set <code>archive=my_taxi.bix</code>. List XMLs in load order under <code>propertysets=</code>. For an archive with a different stem or multiple prebuilt archives, list the matching files explicitly and package the release folder without a <code>src</code> tree.</p>
+<p>Use <code>requires=mod_a,mod_b</code> under <code>[mod]</code> to document dependencies and let the desktop manager guard enable and disable operations. Distribute your own files and assets you have permission to share. See <a href="REFERENCE.md">the manifest and file-format reference</a> for items, models, animation swaps, and other hooks.</p>
+</section>
+
+<section id="troubleshoot">
+<h2>Troubleshoot and uninstall</h2>
+<table>
+<thead><tr><th>Symptom</th><th>What to check</th></tr></thead>
+<tbody>
+<tr><td>Setup reports an unsupported build</td><td>Check that you selected Definitive Edition and picked the folder with the storefront's original executable.</td></tr>
+<tr><td>An existing loader blocks setup</td><td>Back up the existing <code>dinput8.dll</code> and move it out of the game folder. Setup recognizes its own loader and upgrades it in place.</td></tr>
+<tr><td>Windows denies write access</td><td>Close the game. If the storefront installed the game in a protected folder, run Setup or the manager as administrator for the file operation.</td></tr>
+<tr><td>A mod is listed but does not work</td><td>Check dependencies, the mod's supported build, and the loader log at <code>sdmod\sdmod.log</code>. Start with one enabled add-on to isolate a conflict.</td></tr>
+<tr><td>No in-game manager on Steam</td><td>Manage your mods with the desktop app. The in-game menu depends on GOG addresses.</td></tr>
+<tr><td>Remove the loader</td><td>Close the game, reopen Setup, select the game folder, and click <strong>Remove loader</strong>. Your mods, authoring tools, and settings remain available for reinstall.</td></tr>
+</tbody>
+</table>
+</section>
+</main></body></html>

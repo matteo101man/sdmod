@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- (citroen15_audio.xml, one root set per file)
+
+  sdmod Citroen 15-Six audio sets (NEW PropertySets, nothing stock is redefined). The vehicle
+  archetype's component_VehicleAudio.AudioPropertySet names the top set; the vehicle audio
+  component reads propset_player / propset_traffic / propset_ai from it and the WwiseID event
+  properties from those (stock layout: Vehicles-Audio-CompactCarFourAudioProperties, the 625MHC01
+  donor's). Player and traffic sets derive from the donor's and override only the events that
+  now come from sdmod_citroen15.bnk (The Saboteur VH_CV_CR_Citroen15 -> VirI4Engine "i4" set,
+  horn vehicle_horn_citroen15). WwiseID text is hashed by the engine's XML loader as FNV-1 of the
+  lower-cased name (GOG 0x1809E0), i.e. the Wwise event id. AI cars keep the donor AI set.
+  Not overridden (stock sounds stay): skids, landings, tyre damage, road noise, shutdown, the
+  stock GAS one-shot (it only stops a stock startup loop), doors (Vehicle.act audio tracks).
+-->
+<PropertySet name="Vehicles-Audio-SDMOD_Citroen15AudioProperties">
+	<Property name="propset_traffic" type="Symbol">Vehicles-Audio-Traffic-SDMOD_Citroen15Traffic</Property>
+	<Property name="propset_ai" type="Symbol">Vehicles-Audio-Ai-CompactCarFourAi</Property>
+	<Property name="propset_player" type="Symbol">Vehicles-Audio-Player-SDMOD_Citroen15Player</Property>
+</PropertySet>

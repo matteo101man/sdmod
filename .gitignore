@@ -1,0 +1,14 @@
+# Build intermediates
+/loader/build/
+target/
+*.obj
+*.pdb
+*.ilk
+*.exp
+*.lib
+*.bak
+*.log
+.vs/
+.vscode/
+Thumbs.db
+Desktop.ini

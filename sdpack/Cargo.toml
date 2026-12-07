@@ -1,0 +1,24 @@
+﻿[package]
+name = "sdpack"
+description = "Additive mod packer for Sleeping Dogs: Definitive Edition (big/bix writer, collision checks, read-back validation)"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[workspace]
+
+[dependencies]
+sd-data = { path = "../crates/sd-data" }
+# [weapon-model] glb JSON chunk + PNG textures (both already in the local registry)
+serde_json = "1"
+png = "0.18.1"
+
+[dev-dependencies]
+# BC1/BC5 decode in the encoder tests (same decoder the port uses)
+texture2ddecoder = "0.1.2"
+
+[profile.dev]
+opt-level = 1
+[profile.dev.package.sd-data]
+opt-level = 3
+

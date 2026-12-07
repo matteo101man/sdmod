@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  sdmod tank audio sets (specs/AUDIO.md): top set named by the vehicle's component_VehicleAudio;
+  like the stock top sets it has no schema. Player / traffic sets: tank_audio_player.xml /
+  tank_audio_traffic.xml (tools/gen_vehicle_audio_xml.py, mod tank: complete schema'd copies
+  of the donor's sets, events of sdmod_tank.bnk); AI keeps the donor's set.
+-->
+<PropertySet name="Vehicles-Audio-SDMOD_TankAudioProperties">
+	<Property name="propset_traffic" type="Symbol">Vehicles-Audio-Traffic-SDMOD_TankTraffic</Property>
+	<Property name="propset_ai" type="Symbol">Vehicles-Audio-Ai-CopBusAi</Property>
+	<Property name="propset_player" type="Symbol">Vehicles-Audio-Player-SDMOD_TankPlayer</Property>
+</PropertySet>

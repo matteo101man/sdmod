@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  sdmod Panzer III tank (The Saboteur VH_NZ_TK_PanzerMk3_01, "Medium tank. These are the beasts
+  that conquered most of Europe."): a NEW vehicle archetype derived from the stock sedan
+  object-physical-vehicle-625MHC01 (rig / collision donor) with heavy-truck handling. Nothing stock
+  is redefined.
+  Weapons (specs/VEHICLE_WEAPONS.md): MountedHardPoint = TwinAuto switches on SD's own vehicle-weapon
+  bank in Vehicle.act (driver aims with VehicleFocus, fires with Fire). Data alone gives the stock
+  hidden 200-round MG; with the loader (loader/src/vehweapon.cc, mod.ini [vehweapon.tank]) the bank
+  creates the 5 cm cannon (tank_cannon.xml, explosive shell) or the MG34 (tank_mg.xml, cycle key),
+  and the turret (M_PlaceHolder01), gun (M_PlaceHolder02, elevation + recoil) and hull MG
+  (M_PlaceHolder03) follow the aim.
+  The driver sits inside the hull (C_SeatSync01 at the Saboteur hp_driverseat) and enters through
+  the stock side-door animations (no door geometry: the door bones carry nothing).
+-->
+<PropertySet name="object-physical-vehicle-SDMOD_Tank">
+	<Parent>object-physical-vehicle-625MHC01</Parent>
+
+	<Property name="MountedHardPoint" type="Symbol">TwinAuto</Property>
+	<Property name="SDMOD_VehWeapon" type="Symbol">tank</Property>
+
+	<!-- handling: stock qReflect definitions only (PhysicsProperties.perm.bin; a new name crashes).
+	     CungSau = SD's heavy box truck: 8000 kg, 900 Nm, governor 90 km/h, steering 50 deg, wheel
+	     radius 0.38 (our road-wheel hardpoints at z 0.323: the hull rides ~6 cm high). Saboteur
+	     VirPanzerMk3Chassis for reference (native_vehicles.json). Tank tracks are not simulated:
+	     the four corner road wheels are SD wheels (front pair steers), as Saboteur's own
+	     VirPanzerMk3OnGroundWheel set is a wheel model too.
+	     modelName = prefix of the collision bodies in PanzerIII.perm.bin (TANKPZ3_Body_P ...). -->
+	<Property name="component_PhysicsMover" type="PropSet">
+		<PropertySet name="component_CarPhysicsMover" schema="default-component-CarPhysicsMover">
+			<Property name="physicsPropertySetAI" type="Symbol">Vehicles-AI_CungSauProperties</Property>
+			<Property name="physicsPropertySetHuman" type="Symbol">Vehicles-CungSauProperties</Property>
+			<Property name="modelName" type="String">TANKPZ3</Property>
+			<Property name="TrunkType" type="Symbol">eVEHICLE_TRUNK_TYPE_NONE</Property>
+			<!-- armour: bullets barely scratch it, ramming does little, tracks cannot be shot flat -->
+			<Property name="damageMultiplierWorldCollisions" type="Float32">0.1</Property>
+			<Property name="damageMultiplierVehicleCollisions" type="Float32">0.1</Property>
+			<Property name="damageMultiplierBullets" type="Float32">0.05</Property>
+			<Property name="damageMultiplierTires" type="Float32">0</Property>
+			<!-- sdpack armed-vehicle-model: hull + turret AABB without the gun barrel / antenna -->
+			<Property name="boundingBoxMin" type="Vector3" x="-2.56" y="-1.54" z="0"/>
+			<Property name="boundingBoxMax" type="Vector3" x="3.06" y="1.54" z="2.61"/>
+			<Property name="tireShotImpulse" type="Float32">0</Property>
+			<Property name="tireBlownImpulse" type="Float32">1</Property>
+			<Property name="lowLodThrottleAcceleration" type="Float32">4</Property>
+			<Property name="lowLodBrakesAcceleration" type="Float32">-30</Property>
+			<Property name="lowLodCoastAcceleration" type="Float32">-2</Property>
+			<Property name="lowLodMaxSpeed" type="Float32">11</Property>
+			<Property name="lowLodMaxLateralAcceleration" type="Float32">1</Property>
+			<Property name="lowLodMinTurningRadius" type="Float32">3</Property>
+			<Property name="autoDeterioratingDamageThreshold" type="Float32">0.75</Property>
+			<Property name="autoDeterioratingDamageRate" type="Float32">0.01</Property>
+			<Property name="vehicleDistanceToHighLod" type="Float32">15</Property>
+			<Property name="vehicleDistanceToMedLod" type="Float32">70</Property>
+			<Property name="vehicleCollisionMinImpulseRequiredToTakeDamage" type="Float32">5</Property>
+			<Property name="vehicleCollisionExtraDamageMultiplier" type="Float32">2</Property>
+			<Property name="vehicleCollisionDamageDealtAtMinImpulse" type="Float32">0.01</Property>
+			<Property name="vehicleCollisionDamageDealtAtMaxImpulse" type="Float32">0.05</Property>
+			<Property name="vehicleCollisionMinImpulseRequiredToDealDamage" type="Float32">5</Property>
+			<Property name="vehicleCollisionMaxImpulseForDealingDamage" type="Float32">10</Property>
+			<Property name="vehicleCollisionDamageDealtAtMinRamImpulse" type="Float32">1</Property>
+			<Property name="vehicleCollisionDamageDealtAtMaxRamImpulse" type="Float32">1</Property>
+			<Property name="vehicleCollisionMinRamImpulseRequiredToDealDamage" type="Float32">6</Property>
+			<Property name="vehicleCollisionMaxRamImpulseForDealingDamage" type="Float32">12</Property>
+			<Property name="vehicleCollisionForceDamageDealer" type="Boolean">false</Property>
+			<Property name="lockedAtLowLOD" type="Boolean">false</Property>
+		</PropertySet>
+	</Property>
+
+	<!-- rig TANKPZ3 (625MHC01 bones refitted; M_PlaceHolder01 turret, 02 gun, 03 hull MG), shipped in
+	     PanzerIII.perm.bin. BOTH animation components must name it (specs/VEHICLE.md 7.2). -->
+	<Property name="component_CharacterAnimation" type="PropSet">
+		<PropertySet name="component_CharacterAnimation" schema="default-component-CharacterAnimation">
+			<Property name="DestroyAttachedCharacters" type="Boolean">true</Property>
+			<Property name="RigName" type="String">TANKPZ3</Property>
+			<Property name="WeightSetFileName" type="String">Data\Global\Act\VehicleWeightSets.wst</Property>
+			<Property name="PoseDriverSet" type="SymbolUC">CAR</Property>
+			<Property name="RigNameHD" type="String"/>
+			<Property name="WeightSetFileNameHD" type="String"/>
+			<Property name="PoseDriverSetHD" type="SymbolUC"/>
+			<Property name="RequiredAnimBanks" type="List"/>
+			<Property name="pad_BaseAnimation" type="UInt32">0</Property>
+		</PropertySet>
+	</Property>
+	<Property name="component_BaseAnimation" type="PropSet">
+		<PropertySet name="component_CharacterAnimation" schema="default-component-CharacterAnimation">
+			<Property name="DestroyAttachedCharacters" type="Boolean">true</Property>
+			<Property name="RigName" type="String">TANKPZ3</Property>
+			<Property name="WeightSetFileName" type="String">Data\Global\Act\VehicleWeightSets.wst</Property>
+			<Property name="PoseDriverSet" type="SymbolUC">CAR</Property>
+			<Property name="RigNameHD" type="String"/>
+			<Property name="WeightSetFileNameHD" type="String"/>
+			<Property name="PoseDriverSetHD" type="SymbolUC"/>
+			<Property name="RequiredAnimBanks" type="List"/>
+			<Property name="pad_BaseAnimation" type="UInt32">0</Property>
+		</PropertySet>
+	</Property>
+
+	<Property name="component_StreamedResource" type="PropSet">
+		<PropertySet name="component_StreamedResource" schema="default-component-StreamedResource">
+			<Property name="ResourceTags" type="List"/>
+			<Property name="ResourceList" type="List">
+				<ListProperty type="Symbol">Data\Mods\Tank\PanzerIII</ListProperty>
+				<ListProperty type="Symbol">Data\Mods\Tank\PanzerIIIWheel</ListProperty>
+			</Property>
+			<Property name="ComponentList" type="List"/>
+			<Property name="TextureSetList" type="List">
+				<ListProperty type="Symbol">Data\Mods\Tank\PanzerIII_ts001</ListProperty>
+				<ListProperty type="Symbol">Data\Mods\Tank\PanzerIIIWheel_ts_001</ListProperty>
+			</Property>
+			<Property name="EntityType" type="SymbolUC">FOURWHEELVEHICLE</Property>
+			<Property name="TrueCrowdSelectionType" type="UInt32">2</Property>
+			<Property name="BMIMin" type="Float32">0</Property>
+			<Property name="BMIMax" type="Float32">0</Property>
+			<Property name="PartList" type="List"/>
+		</PropertySet>
+	</Property>
+
+	<!-- military vehicle: its colour is in the Saboteur textures (no VehicleLook paint tint is used by
+	     the armed-vehicle materials); one neutral look so the inherited list is not consulted -->
+	<Property name="VehicleLook" type="List">
+		<ListProperty type="String">GreyOldPaint</ListProperty>
+	</Property>
+
+	<Property name="component_VehicleAudio" type="PropSet">
+		<PropertySet name="component_VehicleAudio" schema="default-component-VehicleAudio">
+			<Property name="AudioPropertySet" type="Symbol">Vehicles-Audio-SDMOD_TankAudioProperties</Property>
+		</PropertySet>
+	</Property>
+
+	<!-- bigger chase camera (stock heavy truck) -->
+	<Property name="ChaseCameraParameters" type="Symbol">Cameras-ChaseCameraCungSau</Property>
+
+	<Property name="Description" type="String">2Dr- Panzer III (sdmod)</Property>
+</PropertySet>

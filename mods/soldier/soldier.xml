@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  sdmod Soldier: a NEW character PropertySet (nothing stock is redefined), loaded by the sdmod
+  loader through the engine's own XML loader (PropertySetManager::NewLoadXML, GOG 0x1FA310; list
+  elements of type PropSet with a nested PropertySet are parsed by 0x1F5A00).
+
+  Donor (behaviour): object-physical-character-Thug_Dbs_quickA01_NIS, a Dogs Brothers "quick"
+  thug: Thug_Behaviour.act AI, ThugQuickStriker anim banks, HitTree reactions, faction / stats from
+  object-physical-character-stats-dogboys_quick (+ _ranged), rig PrimaryBasicMale. Everything not
+  listed here is inherited unchanged. Only the look is replaced: a TrueCrowd TwoPartPed with our
+  Head and Body (mod.ini [truecrowd] adds both entries to the database at load).
+
+  The _NIS variant differs from object-physical-character-Thug_Dbs_quick only by its look
+  (component_StreamedResource) and Description, so its AI is the regular armed thug's. Engaging
+  on sight is not a PropertySet property: encounters give their units the AI objective
+  eAI_OBJECTIVE_ATTACK_TARGET at the player; the loader does the same per NPC (mod.ini
+  [npc.soldier] objective=attack, npcspawn.cc). TRIAD_DOGBOYS is already hostile to PLAYER in the
+  stock default standing table.
+
+  The engine does not read DefaultRangedWeapon (no reference in the exe); the MP40 is spawned and
+  equipped by the loader (npcspawn.cc, SpawnTestNpc) like the game's Encounter code does.
+-->
+<PropertySet name="object-physical-character-sdmod-soldier">
+	<Parent>object-physical-character-stats-police_ranged</Parent>
+	<Parent>object-physical-character-Thug_Dbs_quickA01_NIS</Parent>
+	<Property name="CanArrest" type="Boolean">false</Property>
+	<Property name="CanDoSmokeIdle" type="Boolean">false</Property>
+	<Property name="CanTakeHostage" type="Boolean">false</Property>
+	<Property name="CanUseCover" type="Boolean">true</Property>
+	<Property name="CoverAlwaysSprintTo" type="Boolean">true</Property>
+	<Property name="CoverDisablePopout" type="Boolean">false</Property>
+	<Property name="RangedCombatStrategy" type="Symbol">Aggressive</Property>
+	<Property name="HealthToBeIntimidated" type="Float32">0</Property>
+	<Property name="IntimidatedFleeChance" type="Int32">0</Property>
+	<Property name="BaseAIAimingAccuracy" type="Float32">0.75</Property>
+
+	<Property name="component_StreamedResource" type="PropSet">
+		<PropertySet name="component_StreamedResource" schema="default-component-StreamedResource">
+			<!-- no tags: the parts are named explicitly (and our TrueCrowd entries carry no tags) -->
+			<Property name="ResourceTags" type="List"/>
+			<Property name="ResourceList" type="List"/>
+			<Property name="ComponentList" type="List">
+				<!-- element names = the TwoPartPed entity's component names (Head A8245162, Body 0A416151) -->
+				<ListProperty type="PropSet">
+					<PropertySet name="Head">
+						<Property name="Model" type="Symbol">Data\Mods\Soldier\SoldierHead</Property>
+						<Property name="TextureSet" type="Symbol">Data\Mods\Soldier\SoldierHead_TS00</Property>
+					</PropertySet>
+				</ListProperty>
+				<ListProperty type="PropSet">
+					<PropertySet name="Body">
+						<Property name="ColorTintIndex" type="Int32">0</Property>
+						<Property name="Model" type="Symbol">Data\Mods\Soldier\SoldierBody</Property>
+						<Property name="TextureSet" type="Symbol">Data\Mods\Soldier\SoldierBody_TS00</Property>
+					</PropertySet>
+				</ListProperty>
+			</Property>
+			<Property name="TextureSetList" type="List"/>
+			<!-- SymbolUC: upper case (the XML loader hashes the text as written) -->
+			<Property name="EntityType" type="SymbolUC">TWOPARTPED</Property>
+			<Property name="TrueCrowdSelectionType" type="UInt32">3</Property>
+			<Property name="BMIMin" type="Float32">-1</Property>
+			<Property name="BMIMax" type="Float32">-0.9</Property>
+			<Property name="PartList" type="List"/>
+		</PropertySet>
+	</Property>
+
+	<!-- [audio] own voice: Voice (not NOTSET) makes the engine build a VoiceProfile for it
+	     (GetVoiceProfile 0x59DBB0 / 0x596800) whose TagVoice is the d_tags VOICE_TAGS argument
+	     (SetupTaggedDialog 0x5AC6B0). No stock bank knows this voice; the loader (audio.cc,
+	     mod.ini [audio]) answers d_tags and external-speech contexts for it with the German
+	     soldier lines of sdmod_soldier_voice.bnk (The Saboteur vo_cht_sol_NaziSldr_01). -->
+	<Property name="Voice" type="String">SDMOD_GERMAN_SOLDIER</Property>
+	<Property name="TagVoice" type="WwiseID">SDMOD_GERMAN_SOLDIER</Property>
+
+	<!-- DefaultRangedWeapon is left inherited (smg_45cal_taclight): the exe never reads it -->
+	<Property name="Description" type="String">sdmod Soldier (The Saboteur Wehrmacht soldier, Dogs Brothers thug AI)</Property>
+</PropertySet>

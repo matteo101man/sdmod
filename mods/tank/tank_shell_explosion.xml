@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  sdmod: the Panzer III 5 cm high-explosive shell burst. Derived from the stock grenade-launcher
+  explosion object-physical-explosion-basic (SD FX HK_GrenadeExplosion_01, CanTriggerVehicleExplosion,
+  camera shake), with a wider damage / push radius and a stronger shake. Referenced by the tank
+  cannon's ExplosionType (tank_cannon.xml), spawned by SD's own projectile code at the impact.
+-->
+<PropertySet name="object-physical-explosion-SDMOD_TankShell">
+	<Parent>object-physical-explosion-basic</Parent>
+	<Property name="CameraShakeMaxDistance" type="Float32">70</Property>
+	<Property name="CameraShakeAmplitude" type="Float32">7</Property>
+	<Property name="DistanceMagnitudeRatioTable" type="List">
+		<ListProperty type="PropSet">
+			<PropertySet>
+				<Property name="Ratio" type="Float32">1</Property>
+				<Property name="Distance" type="Float32">4</Property>
+			</PropertySet>
+		</ListProperty>
+		<ListProperty type="PropSet">
+			<PropertySet>
+				<Property name="Ratio" type="Float32">1</Property>
+				<Property name="Distance" type="Float32">5.25</Property>
+			</PropertySet>
+		</ListProperty>
+		<ListProperty type="PropSet">
+			<PropertySet>
+				<Property name="Ratio" type="Float32">0</Property>
+				<Property name="Distance" type="Float32">5.5</Property>
+			</PropertySet>
+		</ListProperty>
+		<ListProperty type="PropSet">
+			<PropertySet>
+				<Property name="Ratio" type="Float32">0</Property>
+				<Property name="Distance" type="Float32">8</Property>
+			</PropertySet>
+		</ListProperty>
+	</Property>
+	<Property name="Description" type="String">Tank shell (sdmod)</Property>
+</PropertySet>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Cut Content Restoration: additive PropertySet for the cut Hearse01 vehicle.
+  Data\Vehicles_New\Hearse01.perm.bin in retail Vehicles.big retains only its Havok collision
+  hull (Hearse01_Body_P) and skeleton without a TrueCrowd entry or render mesh, so this additive
+  PropertySet derives from stock object-physical-vehicle-Movit (guaranteed TrueCrowd/ORM load,
+  collision, doors, and seats) and applies funeral black paint, dark tinted glass, and heavy V8
+  executive audio. Loaded through PropertySetManager::NewLoadXML; no stock PropertySet is touched.
+-->
+<PropertySet name="object-physical-vehicle-Hearse01">
+	<Parent>object-physical-vehicle-Movit</Parent>
+
+	<Property name="VehicleLook" type="List">
+		<ListProperty type="String">BlackPaint</ListProperty>
+	</Property>
+
+	<Property name="VehicleLookGlass" type="List">
+		<ListProperty type="String">GlassBlack02</ListProperty>
+	</Property>
+
+	<Property name="Parkable" type="Boolean">true</Property>
+
+	<Property name="component_VehicleAudio" type="PropSet">
+		<PropertySet name="component_VehicleAudio" schema="default-component-VehicleAudio">
+			<Property name="AudioPropertySet" type="Symbol">Vehicles-Audio-LuxuryCarTwoAudioProperties</Property>
+		</PropertySet>
+	</Property>
+
+	<Property name="Description" type="String">4DrVan- Hearse01 (Cut Content Restoration)</Property>
+</PropertySet>
